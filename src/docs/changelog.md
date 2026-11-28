@@ -15,7 +15,7 @@ category: changelog
 
 ### 2026-11-28 · VMusic 3.0：自研 Rust 音频引擎与 19 种实时舞台，VChat 同步统一工具监控
 
-本次更新带来 **VMusic 2.0**：从 3D 唱片档案室到实时歌词舞台，播放器的界面、音频引擎与后台渲染一同重做。同日，VCP 统一后端任务的 Token 预算，VChat 也补齐了原生 Function Calling（FC）在工作台中的进度与预算监控。
+本次更新带来 **VMusic 3.0**：从 3D 唱片档案室到实时歌词舞台，播放器的界面、音频引擎与后台渲染一同重做。同日，VCP 统一后端任务的 Token 预算，VChat 也补齐了原生 Function Calling（FC）在工作台中的进度与预算监控。
 
 #### 后端：向量化与异步委托任务统一 Token 预算
 
