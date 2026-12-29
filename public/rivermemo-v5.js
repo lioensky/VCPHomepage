@@ -1,4 +1,4 @@
-/* RiverMemo V5：原技术页的黎曼双曲教学场景。非生产检索、测地求解或跑分。 */
+/* RiverMemo V6：RiverFix 与 V5 双曲底座教学场景。非生产检索、测地求解或跑分。 */
 (function (global) {
     'use strict';
     const { COLORS: C, SceneRunner, drawIndustrialGrid, hexToRgba, lerp } = global.RiverEngine;
@@ -80,19 +80,73 @@
         ctx.save(); ctx.translate((w - 960 * scale) / 2, (h - 440 * scale) / 2); ctx.scale(scale, scale);
         drawIndustrialGrid(ctx, 960, 440); draw(); ctx.restore();
     }
+    // 固定候选池。positive 是逐父轴补足后取最弱轴的预设结果，不是边权。
+    const pool = [
+        { name: '手机互联笔记', tags: 'nova 手机 · 车机互联', natural: .60, positive: .80, source: true },
+        { name: '汽车联调记录', tags: 'nova 手机 · 华为汽车', natural: .86, source: true, target: true },
+        { name: '底盘实测', tags: '悬架 · 制动', natural: .72 },
+    ];
+    function gate(row, positiveMix, negativeMix, exactFocus = true) {
+        const extra = Math.max(0, (row.positive ?? row.natural) - row.natural) * positiveMix;
+        const revoked = row.source && !row.target && exactFocus ? row.natural * .25 * negativeMix : 0;
+        return { kept: row.natural - revoked, extra, value: row.natural - revoked + extra };
+    }
+    global.RiverFixDemo = { gate };
+    function drawFix(ctx, time, off, reduced) {
+        const t = off ? 0 : reduced ? 10 : time % 14;
+        const ramp = start => .5 - .5 * Math.cos(Math.PI * clip((t - start) / 1.5));
+        const plus = ramp(2), minus = ramp(6);
+        const phase = t < 2 ? '01  自然归属' : t < 6 ? '02  正边补足' : '03  负边撤销';
+        const current = gate(pool[0], plus, minus);
+        text(ctx, 36, 42, '查询焦点  /  华为汽车', C.amber, 19);
+        text(ctx, 36, 70, '冻结同一批候选 · 原向量与传输图不变', C.bone, 14);
+        text(ctx, 620, 42, off ? 'OFF  /  仅自然归属' : phase, C.amber, 18);
+        text(ctx, 620, 70, '属门值  /  可使用的证据比例，不是最终分', C.bone, 14);
+        const origin = { x: 82, y: 220 };
+        pool.forEach((row, i) => {
+            const y = 125 + i * 95;
+            const g = gate(row, plus, minus);
+            const color = i ? C.patina : minus ? C.coral : C.amber;
+            const path = u => ({ x: origin.x + 240 * u, y: origin.y + (y - origin.y) * u * u * (3 - 2 * u) });
+            line(ctx, Array.from({ length: 41 }, (_, k) => path(k / 40)), C.patina, .45, 2);
+            dot(ctx, path((time * .37 + i / 3) % 1), C.patina, 4);
+            dot(ctx, path(1), color, 7);
+            text(ctx, 344, y - 4, row.name, C.bone, 17);
+            text(ctx, 344, y + 19, row.tags, C.muted, 14);
+            const x = 620, width = 230;
+            ctx.fillStyle = hexToRgba(C.bone, .12); ctx.fillRect(x, y - 10, width, 14);
+            ctx.fillStyle = C.patina; ctx.fillRect(x, y - 10, width * g.kept, 14);
+            ctx.fillStyle = C.amber; ctx.fillRect(x + width * g.kept, y - 10, width * g.extra, 14);
+            ctx.fillStyle = C.bone; ctx.fillRect(x + width * row.natural, y - 15, 1, 24);
+            text(ctx, 873, y + 3, g.value.toFixed(2), color, 19);
+            text(ctx, x, y + 28, ['白线：自然值   金色：正边补足', '同时持有目标标签 · 负边不生效', '未持有源标签 · 保持原值'][i], C.bone, 13);
+        });
+        dot(ctx, origin, C.amber, 10);
+        text(ctx, 36, 202, 'Q', C.amber, 18);
+        text(ctx, 36, 388, off ? '关系停用  /  回到原始读出' : `手机互联笔记  /  0.60 + ${(plus * .20).toFixed(2)} − 0.60 × ${(minus * .25).toFixed(2)} = ${current.value.toFixed(2)}`, C.amber, 17);
+        text(ctx, 36, 418, '反证：nova 手机 → 华为汽车 [−0.25]    只撤销自然授权，保留正边增量。', C.bone, 14);
+    }
     const descriptions = {
+        fix: '同池回放：车机互联的正边把属门从 0.60 补到 0.80。整句焦点精确命中「华为汽车」时，手机标签的负边撤销自然值的 25%，得到 0.65。另两条候选不变。',
+        baseline: '关闭 RiverFix：同一查询、同一批候选，只看自然归属 0.60 / 0.86 / 0.72。切回同池回放，观察第一条的证据用量如何改变。',
         tag: 'Tag 场：同代均值轴部分剥离 β=0.7；入度分位与局部锥残差联合定径。构图、2-bit 导航与原件精排共用同一度规。标签名称与位置为教学预设。',
         flat: '平坦对照只说明缺少径向层次：不宣称所有余弦检索都会漏召回。切回双曲场可观察内壳干流与外壳细节的分离。',
         chunk: 'Chunk 场：绝对均值轴对齐度经过 64 点经验分位映射，同模型共享训练代几何。范围 ≤128 时精确评分，否则图导航；SQL 原件精排。两场共享内核，不共享同一径向规则。',
         intent: '多核意图：Hop-0 种子与候选标签一对一认领，只覆盖弱支线会折减标量场支持，不直接乘整个最终分。强同义继承仅作用于标量场势，不能伪造精确身份或拓扑边。',
     };
     global.WaveScenes.createScene_ch11 = function (canvas) {
-        let mode = 'tag', playing = true, time = 0, previous = null;
+        let mode = 'fix', playing = true, time = 0, previous = null;
         let reduced = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
         const runner = new SceneRunner(canvas, (ctx, w, h, t) => {
             reduced = global.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
             if (previous !== null && playing && !reduced) time += Math.min(.1, Math.max(0, t - previous));
             previous = t;
+            if (mode === 'fix' || mode === 'baseline') {
+                read('ch11Readout', `RiverFix · ${reduced ? '静态对照' : playing ? '教学回放' : '暂停'}`);
+                read('v5GeometryStory', descriptions[mode]);
+                fit(ctx, w, h, () => drawFix(ctx, reduced ? 0 : time, mode === 'baseline', reduced));
+                return;
+            }
             const stage = Math.floor(time / 3) % 3;
             const rho = [1, .30, .06][stage];
             const radius = routeRadius(.88, .25, .66, rho, stage);
@@ -148,7 +202,11 @@
         return {
             start() { previous = null; runner.start(); },
             stop() { previous = null; runner.stop(); },
-            setGeometryMode(value) { mode = descriptions[value] ? value : 'tag'; },
+            setGeometryMode(value) {
+                mode = descriptions[value] ? value : 'fix';
+                time = 0;
+                previous = null;
+            },
             geometryToggle() { playing = !playing; read('v5GeometryPlay', playing ? 'Ⅱ 暂停' : '▶ 继续'); return playing; },
             geometryReplay() { time = 0; playing = true; read('v5GeometryPlay', 'Ⅱ 暂停'); },
         };

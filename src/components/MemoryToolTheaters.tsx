@@ -34,7 +34,7 @@ const layers = [
   {name: "双曲场", sub: "Tag / Chunk", symbol: "ℋ", title: "黎曼度规统一双曲，径向规则各司其职。", text: "Tag 按拓扑与锥残差定径，Chunk 按对齐度分位铺展；2-bit 导航后读取 SQL 原件精排。", metric: "64", note: "Chunk 经验分位点"},
   {name: "AGS", sub: "统一背景", symbol: "⊥", title: "把长期几何，留在预计算里。", text: "局部非负锥与全局 Span 提供背景；EPA 与残差能量引导双曲 Tag 选池，不在每次查询重训。", metric: "SHARED", note: "同代背景资产"},
   {name: "Spike", sub: "残差虫洞", symbol: "↗", title: "让语境打开已有的隐秘支流。", text: "深层残差为历史边争取动态席位，有界传播，不凭空创造关系。", metric: "BOUNDED", note: "请求级动态联想"},
-  {name: "RiverMemo V5", sub: "联合读出", symbol: "Ω", title: "不只相似，更要覆盖完整意图。", text: "强语义标签折现继承标量场势，多核意图一对一认领；双场与 Topology V3 统一读出。观测初始化不可用时使用双曲 ANN。", metric: "≤256", note: "默认双场选点并集"},
+  {name: "RiverMemo V6", sub: "联合读出", symbol: "Ω", title: "修正局部关联，保留原始向量。", text: "RiverFix 在读出时校准归属：正边补足证据，负边只撤销自然授权。双场与 Topology V3 继续负责排序。观测初始化不可用时使用双曲 ANN。", metric: "±", note: "RiverFix · 有符号关系"},
 ];
 
 export function VexusArchitecture({onRead}: {onRead: () => void}) {

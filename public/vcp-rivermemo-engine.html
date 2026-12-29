@@ -3,22 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VCP RiverMemo V5 · 黎曼度规统一双曲</title>
-    <meta name="description" content="RiverMemo V5 交互演示：AGS 径向变曲率黎曼度规统一双曲 Tag 路由与 Chunk 召回，残差能量驱动外壳深潜，意图覆盖与拓扑河网统一读出。教学模拟，非原生引擎或性能基准。" />
-    <meta name="keywords" content="VCP,RiverMemo V5,黎曼度规,径向变曲率,双曲检索,AGS,NNLS,残差能量,意图覆盖,Topology V3,统一Ω" />
+    <title>VCP RiverMemo V6 · RiverFix 局部语义校准</title>
+    <meta name="description" content="RiverMemo V6 交互演示：在同一批双曲候选上对照 RiverFix 正负边如何校准局部语义归属，不修改原向量与传输图。教学模拟，非性能基准。" />
+    <meta name="keywords" content="VCP,RiverMemo V6,RiverFix,黎曼度规,双曲检索,AGS,Topology V3,统一Ω" />
     <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
     <meta name="author" content="VCP Ecosystem" />
     <link rel="canonical" href="https://www.vcptoolbox.com/vcp-rivermemo-engine" />
     <link rel="icon" type="image/png" href="/assets/logo1.png" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="VCP.OS" />
-    <meta property="og:title" content="RiverMemo V5 · 黎曼度规统一双曲" />
-    <meta property="og:description" content="双曲 Chunk 候选 × 双曲 Tag 观测：沿残差潜入特异外壳，以意图覆盖、双场与 Ω 拓扑读出记忆。原技术页升级，教学模拟。" />
+    <meta property="og:title" content="RiverMemo V6 · RiverFix 局部语义校准" />
+    <meta property="og:description" content="在同一批候选上，观察 RiverFix 如何修正一处错误关联，保留其他证据。" />
     <meta property="og:url" content="https://www.vcptoolbox.com/vcp-rivermemo-engine" />
     <meta property="og:image" content="https://www.vcptoolbox.com/assets/logo1.png" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="RiverMemo V5 · 黎曼度规统一双曲" />
-    <meta name="twitter:description" content="径向变曲率黎曼度规 × 双曲 Tag/Chunk × 残差外壳深潜 × 多核意图覆盖；保留 Topology V3 连续统一读出。" />
+    <meta name="twitter:title" content="RiverMemo V6 · RiverFix 局部语义校准" />
+    <meta name="twitter:description" content="固定双曲候选，回放正边补足和负边撤销，对照修复前后的证据用量。" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
@@ -26,8 +26,8 @@
       {
         "@context": "https://schema.org",
         "@type": "TechArticle",
-        "headline": "RiverMemo V5：黎曼度规统一双曲与拓扑河网读出",
-        "description": "依据 2026-11-17 技术文档，演示双曲 Chunk 召回、Tag 路由、残差能量半径与意图覆盖。数据为教学模拟，不连接生产原生引擎。",
+        "headline": "RiverMemo V6：RiverFix 局部校准与拓扑河网读出",
+        "description": "演示双曲召回、Tag 路由与 RiverFix 有符号归属校准。数据为教学模拟，不连接生产原生引擎。",
         "url": "https://www.vcptoolbox.com/vcp-rivermemo-engine",
         "inLanguage": "zh-CN",
         "author": {
@@ -45,9 +45,9 @@
 </head>
 <body class="rmv3-body">
     <section class="seo-summary" aria-label="VCP RiverMemo Engine 算法摘要">
-        <h1>RiverMemo V5 · 黎曼度规统一双曲与 Topology V3 读出</h1>
+        <h1>RiverMemo V6 · RiverFix 局部校准与 Topology V3 读出</h1>
         <p>
-            RiverMemo V5 使用径向变曲率黎曼度规统一双曲导航内核：Tag 场按拓扑与局部锥残差定径，Chunk 场按均值轴对齐度分位映射定径。两场分别训练，原始 FP32 向量保存在 SQLite。
+            RiverMemo V6 延续双曲导航内核，在读出时通过 RiverFix 校准局部归属。Tag 场和 Chunk 场分别训练，原始 FP32 向量保存在 SQLite。
             EPA 与残差能量决定查询路由半径，原 Tag NNLS、双场、强语义场继承和一对一意图覆盖共同服务原生拓扑读出。
         </p>
         <p>
@@ -75,16 +75,16 @@
                     </span>
                 </span>
             </a>
-            <span class="vcp2-release-badge" title="RiverMemo V5 · 教学模型，非原生加载诊断">
+            <span class="vcp2-release-badge" title="RiverMemo V6 · 教学模型，非原生加载诊断">
                 <i class="vcp2-release-dot"></i>
-                <span class="vcp2-text-full">RIVERMEMO V5 · 双曲河网实验室</span>
-                <span class="vcp2-text-short">RIVERMEMO V5</span>
+                <span class="vcp2-text-full">RIVERMEMO V6 · 双曲河网实验室</span>
+                <span class="vcp2-text-short">RIVERMEMO V6</span>
             </span>
         </div>
 
         <nav class="vcp2-nav-links" aria-label="算法剧场章节跳转">
             <a href="#chapter-hero"><span>00</span>总览</a>
-            <a href="#chapter-geometry"><span>V5</span>黎曼双曲</a>
+            <a href="#chapter-geometry"><span>V6</span>RiverFix</a>
             <a href="#chapter-birth"><span>01</span>非负锥</a>
             <a href="#chapter-confluence"><span>02</span>全局星团</a>
             <a href="#chapter-direction"><span>03</span>次随机核</a>
@@ -112,7 +112,7 @@
         <div class="progress-track"></div>
         <ul class="chapter-dots">
             <li data-chapter="0" class="dot active"><span>00 · 统一语义动力场</span></li>
-            <li data-chapter="11" class="dot"><span>V5 · 黎曼度规统一双曲</span></li>
+            <li data-chapter="11" class="dot"><span>V6 · RiverFix 局部校准</span></li>
             <li data-chapter="1" class="dot"><span>01 · Cone-AGS 非负锥残差</span></li>
             <li data-chapter="2" class="dot"><span>02 · 全局星团 AGS 主题面</span></li>
             <li data-chapter="3" class="dot"><span>03 · 共享次随机传输图</span></li>
@@ -135,7 +135,7 @@
 
             <div class="rmv3-container hero-shell">
                 <div class="vcp2-hud-bar">
-                    <span class="vcp2-hud-cross">SEC-00 // RIVERMEMO_V5_TEACHING_LAB</span>
+                    <span class="vcp2-hud-cross">SEC-00 // RIVERMEMO_V6_TEACHING_LAB</span>
                     <span>WARPED RIEMANNIAN METRIC × TAG / CHUNK × TOPOLOGY V3</span>
                     <span>SYS_CLOCK: <span id="hudClock">2026-11-18 // 00:00:00.000</span></span>
                 </div>
@@ -144,24 +144,23 @@
                     <div class="hero-main">
                         <div class="hero-kicker">
                             <span class="kicker-dot"></span>
-                            <span>RIVERMEMO V5 · 2026.11.18</span>
-                            <strong>从候选召回到标签路由，重塑记忆的几何</strong>
+                            <span>RIVERMEMO V6 · 2026.12.21</span>
+                            <strong>RiverFix · 局部语义校准</strong>
                         </div>
 
                         <h1 class="hero-title">
-                            <span class="title-line">黎曼度规，</span>
-                            <span class="title-line"><em class="patina">统一双曲</em>。</span>
-                            <span class="title-line">记忆，自有<em class="amber">深浅</em>。</span>
+                            <span class="title-line">局部的偏差，</span>
+                            <span class="title-line">在<em class="patina">局部</em>修正。</span>
+                            <span class="title-line">保留<em class="amber">原向量</em>。</span>
                         </h1>
 
                         <p class="hero-subtitle">
-                            RiverMemo 是 VCP 长期记忆系统中的连续信息场检索引擎。
-                            <strong>RiverMemo V5</strong> 将 AGS 背景接入<strong>径向变曲率黎曼度规</strong>：泛化干流靠近内壳，特异细节铺向外壳，残差能量引导查询逐层深潜。
-                            <strong>双曲 Chunk 召回 × 双曲 Tag 观测</strong>，再以多核意图覆盖、强语义场继承、双场与 Ω 河网结构统一读出。不是普通的常曲率庞加莱球，也不是只在末端换一个重排器。
+                            搜「华为汽车」，为什么会想起 nova 手机？向量空间里，两段记忆可能比实际语义更近。
+                            <strong>RiverMemo V6</strong> 用 <strong>RiverFix</strong> 在读出时校准这处关联，不必为一处度规偏差改写全局排序规则，也不用重训向量模型。
                         </p>
 
                         <!-- 总方程工业铭牌 -->
-                        <div class="equation-monolith" aria-label="RiverMemo V5 沿用的连续统一泛函">
+                        <div class="equation-monolith" aria-label="RiverMemo V6 沿用的连续统一泛函">
                             <div class="eq-monolith-head">
                                 <span>UNIFIED CONTINUOUS FUNCTIONAL · ranking_score == final_score</span>
                                 <span>RANGE: Π<sub>[0,1]</sub> · SHARED BUDGET C<sub>T</sub></span>
@@ -185,13 +184,13 @@
                                 属门 g：每条父轴取正文与文件标签中最强的证据，再取最弱父轴；亲和度从 0.50 到 0.72，门从关到全开。无有效种差或缺必要父向量时 m=0。<br/>
                                 ds² = dR² + φ(R)² dΩ² · 非零喉部 + 三次曲率软化<br/>
                                 双曲 Tag / Chunk 共用导航内核，各自使用径向规则；NNLS 仍分解原始 Tag 列。<br/>
-                                V5 是生产检索链路，Topology V3 是评分架构；纯 ANN 的负距离不等于 V5 最终分。
+                                V6 是引擎版本，Topology V3 是评分架构。RiverFix 校准基础项中的归属，不另加奖励。
                             </div>
                         </div>
 
                         <div class="hero-actions">
                             <a href="#chapter-geometry" class="vcp2-btn-primary">
-                                <span>进入交互式算法拆解</span>
+                                <span>对照 RiverFix 修复前后</span>
                                 <span>↓</span>
                             </a>
                             <a href="#chapter-grand-view" class="vcp2-btn-secondary">
@@ -222,7 +221,7 @@
                                 <p>只记录本次查询真实走过的节点势 <code>E<sub>i</sub></code> 与边流 <code>F<sub>ij</sub></code>，经 <code>observationHandle</code> 在同代内存零拷贝复用。</p>
                             </div>
                             <div class="layer-card layer-readout">
-                                <div class="layer-tag">LAYER 03 · V5 双场 / 意图覆盖 / Topology V3</div>
+                                <div class="layer-tag">LAYER 03 · V6 RiverFix / 双场 / Topology V3</div>
                                 <strong>属门校准正文种差，双场提供共振，Ω 门控拓扑奖励</strong>
                                 <p>路径优先占用预算，图与传输在剩余额度内互补。直接锚只解释身份，排序分即展示分。</p>
                             </div>
@@ -250,37 +249,39 @@
         <section id="chapter-geometry" class="chapter vcp2-section-paper" data-chapter="11">
             <div class="rmv3-container">
                 <div class="vcp2-hud-bar">
-                    <span class="vcp2-hud-cross">V5 // WARPED RIEMANNIAN GEOMETRY</span>
+                    <span class="vcp2-hud-cross">V6 // RIVERFIX</span>
                     <span>TAG / CHUNK · SHARED KERNEL, DISTINCT RADIAL RULES</span>
                     <span>INTERACTIVE TEACHING PROJECTION</span>
                 </div>
                 <div class="chapter-header">
                     <div>
-                        <div class="chapter-meta">V5 NEW · 黎曼度规统一双曲</div>
-                        <h2 class="chapter-title">不只换排序，<br/>让记忆空间本身拥有深浅。</h2>
+                        <div class="chapter-meta">V6 · RiverFix / V5 底座 · 黎曼度规统一双曲</div>
+                        <h2 class="chapter-title">同一批记忆，<br/>只修正一处关联。</h2>
                     </div>
-                    <p class="chapter-intro">用非零喉部维持内壳角向张力，以三次软化项缓和外壳曲率。Tag 按入度分位与局部锥残差定径；Chunk 按均值轴对齐度的经验分位铺展。两者共用软化双曲导航内核，<strong>并非同一张图或同一个径向映射</strong>。</p>
+                    <p class="chapter-intro">手机互联笔记里，车机互联是有用线索，但手机品牌本身不足以证明它在谈汽车。看第一条的属门值如何变化，再对照同时持有汽车标签的第二条。<strong>属门控制能用多少证据，不是最终排名。</strong></p>
                 </div>
                 <div class="canvas-pane">
-                    <div class="canvas-hud-top"><span>V5 / 内壳干流 → 外壳细节 → 联合读出</span><span id="ch11Readout">教学回放</span></div>
+                    <div class="canvas-hud-top"><span>V6 / 局部校准与双曲底座</span><span id="ch11Readout">教学回放</span></div>
                     <div class="canvas-controls">
-                        <div class="ctrl-group" role="group" aria-label="选择黎曼双曲实验">
-                            <button type="button" class="ctrl-btn active" data-geometry-mode="tag">双曲 Tag · 外壳深潜</button>
+                        <div class="ctrl-group" role="group" aria-label="选择 RiverFix 或双曲几何实验">
+                            <button type="button" class="ctrl-btn active" data-geometry-mode="fix">RiverFix · 同池回放</button>
+                            <button type="button" class="ctrl-btn" data-geometry-mode="baseline">关闭修复</button>
+                            <button type="button" class="ctrl-btn" data-geometry-mode="tag">双曲 Tag · 外壳深潜</button>
                             <button type="button" class="ctrl-btn" data-geometry-mode="flat">平坦投影对照</button>
                             <button type="button" class="ctrl-btn" data-geometry-mode="chunk">Chunk · 64 分位铺展</button>
                             <button type="button" class="ctrl-btn" data-geometry-mode="intent">意图覆盖与同义继承</button>
                         </div>
                         <div class="ctrl-group">
                             <button type="button" class="ctrl-btn-accent" id="v5GeometryPlay">Ⅱ 暂停</button>
-                            <button type="button" class="ctrl-btn-accent" id="v5GeometryReplay">↻ 重播深潜</button>
+                            <button type="button" class="ctrl-btn-accent" id="v5GeometryReplay">↻ 重新播放</button>
                         </div>
                     </div>
-                    <div class="v5-canvas-scroll" tabindex="0" aria-label="黎曼度规动画，窄屏可横向滚动"><canvas id="ch11Canvas" class="scene-canvas v5-geometry-canvas" role="img" aria-label="径向壳层教学投影，支持 Tag、平坦对照、Chunk 分位映射与意图覆盖四种视角"></canvas></div>
+                    <div class="v5-canvas-scroll" tabindex="0" aria-label="局部校准与双曲动画，窄屏可横向滚动"><canvas id="ch11Canvas" class="scene-canvas v5-geometry-canvas" role="img" aria-label="RiverFix 同池对照与双曲几何教学投影" aria-describedby="v5GeometryStory"></canvas></div>
                     <div id="v5GeometryStory" class="v2-lab-caption" aria-live="polite"></div>
                 </div>
                 <div class="v5-facts">
                     <article class="spec-card"><div class="spec-card-head">统一度规，不混淆证据</div><p class="spec-note">构图、2-bit 热码导航与 SQL 原件精排使用一致的双曲几何；Tag 池之后仍在原向量空间求 NNLS。双曲距离负责选候选，第九章的查询运输只改变候选收缩后的基础余弦测量方向。</p></article>
-                    <article class="spec-card"><div class="spec-card-head">写入实时，几何按代复用</div><p class="spec-note">新建或修改向量在冻结均值轴与径向规则下评分，再与图候选合并。训练换代才重建几何；不是每写一篇日记就重训全图，也不是取消范围与权限过滤。</p></article>
+                    <article class="spec-card"><div class="spec-card-head">只校准读出，不改召回池</div><p class="spec-note">正边逐父轴补足，负边只撤销自然授权，多条反证取最强一条。修复不改原向量或传输图，也无法找回池外候选。这里模拟同池对照，不发布真实关系。</p></article>
                 </div>
             </div>
         </section>
@@ -920,7 +921,7 @@
 
                 <div class="chapter-header">
                     <div>
-                        <div class="chapter-meta">CHAPTER 09 · UNIFIED READOUT (V5)</div>
+                        <div class="chapter-meta">CHAPTER 09 · UNIFIED READOUT (V6)</div>
                         <h2 class="chapter-title">一座水闸，一本账：<br/>正文给出基础分，拓扑证据共享预算</h2>
                     </div>
                     <p class="chapter-intro">
@@ -1005,16 +1006,16 @@
                 <div class="vcp2-hud-bar">
                     <span class="vcp2-hud-cross">SEC-10 // UNIFIED_RUST_NAPI_EXECUTION_CHAIN</span>
                     <span>HANDLE: memoq-{gen}-{seq}-{hash} · ZERO JS WORKER POOL</span>
-                    <span>HYPERBOLIC CHUNK + TAG OBSERVATION → V5 → TOP-K</span>
+                    <span>HYPERBOLIC CHUNK + TAG OBSERVATION → V6 → TOP-K</span>
                 </div>
 
                 <div class="chapter-header">
                     <div>
                         <div class="chapter-meta">CHAPTER 10 · END-TO-END PRODUCTION ARCHITECTURE</div>
-                        <h2 class="chapter-title">全链路原生闭合：双曲 Chunk 候选与 Tag 观测，在同代 RiverMemo V5 汇合</h2>
+                        <h2 class="chapter-title">RiverMemo V6：双曲 Chunk 候选与 Tag 观测在读出时汇合</h2>
                     </div>
                     <p class="chapter-intro">
-                        RAGDiary 与 LightMemo 普通检索默认 V5：全局 Chunk 双曲召回与双曲 Tag 观测汇合，原生侧读取 SQL 原件，以意图覆盖、场势与拓扑完成排序。
+                        RAGDiary 与 LightMemo 共用双曲召回与 Tag 观测。原生侧读取 SQL 原件，RiverFix 在已有候选中校准归属，再结合场势与拓扑完成排序。
                         观测初始化不可用时使用双曲 ANN，不回退旧 TDB/V4；存储错误、非法向量与损坏资产仍返回错误。旧轨仅在 LightMemo AB 按需加载，下一次普通查询释放旧候选载荷。
                     </p>
                 </div>
@@ -1074,7 +1075,7 @@
                 <div class="finale-workbench">
                     <div class="finale-canvas-wrap">
                         <div class="canvas-hud-top">
-                            <span>V5 全链路教学模拟 / 预设证据计算，非原生遥测</span>
+                            <span>未启用修复的排序对照 / 预设证据计算，非原生遥测</span>
                             <span id="ch10Readout">教学场景 · 非生产遥测</span>
                         </div>
                         <canvas id="ch10Canvas" class="scene-canvas finale-canvas"></canvas>
@@ -1095,8 +1096,8 @@
 
                 <div class="finale-quote">
                     <p>“同一份试驾日记里，底盘实测和晚餐闲谈可以挂着同一个车型标签。标签告诉我们在谈谁，只有读到每段正文，才知道哪一段回答了问题。”</p>
-                    <p class="quote-en">RiverMemo V5 · Warped Riemannian Metric → Hyperbolic Recall → Unified Readout</p>
-                    <p class="v2-boundary">日常写入同步成员，不重训全图。手动全训或既有 1% Tag 阈值依次重建 AGS、传输资产、Tag 与 Chunk 双曲场。RAGDiary 是声明与权限约束下的被动背景渠道，LightMemo 是主动回忆渠道；两者默认共用 V5。</p>
+                    <p class="quote-en">RiverMemo V6 · Hyperbolic Recall → RiverFix → Unified Readout</p>
+                    <p class="v2-boundary">日常写入同步成员，不重训全图。RAGDiary 是声明与权限约束下的被动背景渠道，LightMemo 是主动回忆渠道。RiverFix 不扩大两者的候选范围。</p>
                     <p class="v2-boundary">这里的“统一”指 RiverMemo 内部读出泛函的账目闭合：所有证据进入同一个连续分数，不再存在第二套名次覆盖。它不是物理意义上的统一场理论，也不补回候选池外的记录或扩大候选权限。</p>
                     <p class="v2-boundary">请求向量池复用于金字塔、融合、动态共鸣、投影和候选读出；只向 SQL 补读差集，每批最多 128 个 ID。跨事务校验数据库代际，事实写入后拒绝过期观测。全部内部消费者完成后立即释放句柄，最后共享引用释放后回收载荷；常驻 CSR 不清除，TTL 仅兜底。动态计数是传播事件，不是准确率，也不保证目标下一跳发火。</p>
                 </div>
@@ -1121,7 +1122,7 @@
                         </span>
                     </span>
                 </a>
-                <p>VCP 2.0 · Nova 纸墨工业 · RiverMemo V5 黎曼双曲教学实验室，非原生引擎或性能基准</p>
+                <p>VCP 2.0 · Nova 纸墨工业 · RiverMemo V6 教学实验室，非原生引擎或性能基准</p>
             </div>
 
             <div class="vcp2-footer-links">

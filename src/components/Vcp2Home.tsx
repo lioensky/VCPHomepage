@@ -172,6 +172,16 @@ const vmusicStages = [
 
 const riverScenarios = [
   {
+    id: "riverfix",
+    trigger: "查询「华为汽车」",
+    omega: "0.94",
+    nodes: [
+      {title: "手机互联笔记", tag: "车机互联补足 0.20，手机反证撤销 0.15", score: "0.60"},
+      {title: "汽车联调记录", tag: "同时持有目标标签，负边不生效", score: "0.86"},
+      {title: "底盘实测", tag: "没有源标签，保持原值", score: "0.72"},
+    ],
+  },
+  {
     id: "late-night",
     trigger: "凌晨 03:00 发消息：「Nova 你好」",
     omega: "0.94",
@@ -458,7 +468,11 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
   const [activeRiverBranch, setActiveRiverBranch] = useState<number | null>(null);
   const [riverPulseKey, setRiverPulseKey] = useState(0);
   const [jevMode, setJevMode] = useState<"safe" | "danger">("danger");
+  const [fixEnabled, setFixEnabled] = useState(true);
   const currentRiver = riverScenarios[riverScenarioIdx];
+  const isFix = currentRiver.id === "riverfix";
+  const riverValue = (index: number) =>
+    isFix && index === 0 && fixEnabled ? "0.65" : currentRiver.nodes[index].score;
 
   // Theater 07: Docs Viewer state
   const [activeDocSlug, setActiveDocSlug] = useState(documents[0]?.slug ?? "");
@@ -558,7 +572,7 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
                 <p className="vcp2-hero-lead">
                   VCP 是开源的全栈 AI Agent 运行时，集成长期记忆、工具调用、统一上下文与分布式协作，让 AI 从对话走向持续行动。
                   VCPToolBox 与 VCPChat 共同连接{" "}
-                  <strong>VexusMemo × RiverMemo V5 双曲记忆</strong>、
+                  <strong>VexusMemo × RiverMemo V6 双曲记忆</strong>、
                   <strong>MoonAST 代码检索</strong>与<strong>共笔文坊协同编辑</strong>，
                   构筑人类与 AI Agent 长期协作的工业级底座。
                 </p>
@@ -690,15 +704,15 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
           <div className="vcp2-container">
             <div className="vcp2-hud-bar">
               <span className="vcp2-hud-cross">SEC-02 // VEXUSMEMO_UNIFIED_NATIVE_MEMORY</span>
-              <span>RIVERMEMO V5 × HYPERBOLIC TAG / CHUNK × SQLITE</span>
+              <span>RIVERMEMO V6 × RIVERFIX × SQLITE</span>
               <span>ONE ENGINE / READ · WRITE · SEARCH</span>
             </div>
             <div className="vcp2-theater-header">
               <div>
                 <span className="vcp2-eyebrow">THEATER 02 · VEXUSMEMO / 一体化记忆范式</span>
-                <h2 className="vcp2-title">RiverMemo V5：<br />黎曼度规，统一双曲。</h2>
+                <h2 className="vcp2-title">RiverMemo V6：<br />局部偏差，局部修正。</h2>
               </div>
-              <p className="vcp2-subtitle">不只重排结果，更重塑记忆空间的几何。<strong>AGS 径向变曲率黎曼度规 × 双曲 Chunk 召回 × 双曲 Tag 路由</strong>，让泛化干流与特异细节拥有不同的径向层次，沿残差能量逐层潜入外壳。再以<strong>多核意图覆盖、强语义场继承与 Ω 拓扑河网</strong>联合读出；RAGDiary 被动背景与 LightMemo 主动回忆默认共用 V5，观测初始化不可用时使用双曲 ANN。</p>
+              <p className="vcp2-subtitle">搜「华为汽车」时，手机品牌可能让一篇互联笔记显得过于相关。<strong>RiverFix</strong> 保留车机互联的有效线索，只撤销手机品牌带来的部分误判。双曲召回池、原向量和传输图保持不变，无需改写全局排序规则。</p>
             </div>
             <div className="diptych-grid">
               <VexusArchitecture onRead={() => jumpToDoc("rivermemo-topology-v3")} />
@@ -706,11 +720,11 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
               <article className="diptych-card">
                 <div>
                   <div style={{display: "flex", justifyContent: "space-between", fontFamily: "JetBrains Mono", fontSize: "0.68rem", color: "#21675C", marginBottom: "0.6rem"}}>
-                    <span>RIVERMEMO V5 // 拓扑读出概念沙盘</span>
+                    <span>RIVERMEMO V6 // 拓扑读出概念沙盘</span>
                     <span>SCENARIO DEMO / 非实时测量</span>
                   </div>
                   <h3 style={{margin: "0 0 0.75rem", fontSize: "1.45rem"}}>
-                    无需主动搜索，记忆沿有向河网如直觉浮现
+                    {isFix ? "同池对照：哪一条记忆需要校准？" : "无需主动搜索，记忆沿有向河网如直觉浮现"}
                   </h3>
 
                   <div style={{display: "flex", flexWrap: "wrap", gap: "0.45rem", marginBottom: "0.75rem"}}>
@@ -740,7 +754,7 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
                     ))}
                     <a
                       href="/vcp-rivermemo-engine#chapter-geometry"
-                      title="在原 RiverMemo 技术演示页体验 V5 黎曼双曲动画"
+                      title="逐步回放正边补足与负边撤销"
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -756,11 +770,18 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
                         transition: "all 0.2s ease",
                       }}
                     >
-                      V5 黎曼双曲交互演示
+                      V6 RiverFix 逐步演示 ↗
                       <ArrowUpRight size={14} aria-hidden="true" />
                     </a>
                   </div>
 
+                  {isFix && (
+                    <button type="button" className="vcp2-btn-secondary" aria-pressed={fixEnabled}
+                      onClick={() => setFixEnabled(enabled => !enabled)}
+                      style={{padding: "0.45rem 0.75rem", marginBottom: "0.65rem", fontSize: "0.8rem"}}>
+                      RiverFix · {fixEnabled ? "已开启，点此查看原值" : "已关闭，点此局部修复"}
+                    </button>
+                  )}
                   {/* Interactive River SVG Graph */}
                   <svg
                     key={`river-svg-${riverScenarioIdx}-${riverPulseKey}`}
@@ -956,8 +977,15 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
                             fontWeight={isSelected ? "700" : "500"}
                             fontFamily="JetBrains Mono"
                           >
-                            {currentRiver.nodes[idx].title} ({currentRiver.nodes[idx].score})
+                            {currentRiver.nodes[idx].title} ({riverValue(idx)})
                           </text>
+                          {isFix && <g transform={`translate(340 ${cy + 12})`}>
+                            <rect width="150" height="4" fill="#354340" />
+                            <rect width={150 * Number(riverValue(idx))} height="4"
+                              fill={idx === 0 && fixEnabled ? "#F2A900" : "#76BFAE"}
+                              style={{transition: "width 600ms ease"}} />
+                            <rect x={150 * Number(currentRiver.nodes[idx].score)} y="-2" width="1" height="8" fill="#F2F0E9" />
+                          </g>}
                         </g>
                       );
                     })}
@@ -989,10 +1017,10 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
                           <div>
                             <strong>{node.title}</strong>
                             <span style={{marginLeft: "0.5rem", fontSize: "0.68rem", color: "#5A635F", fontFamily: "JetBrains Mono"}}>
-                              [{node.tag}]
+                              [{isFix && !fixEnabled ? "自然归属 · 未校准" : node.tag}]
                             </span>
                           </div>
-                          <strong style={{fontFamily: "JetBrains Mono", color: "#21675C"}}>S={node.score}</strong>
+                          <strong style={{fontFamily: "JetBrains Mono", color: "#21675C", whiteSpace: "nowrap"}}>{isFix ? "属门 " : "S="}{riverValue(idx)}</strong>
                         </div>
                       );
                     })}
@@ -1001,10 +1029,10 @@ export function Vcp2Home({brand, nova, onAskNova, documents}: Vcp2HomeProps) {
 
                 <div className="omega-formula-plate">
                   <div>
-                    <strong>S = Π<sub>[0,1]</sub> [ B + P + G ] · P + G ≤ 0.08</strong>
+                    <strong>{isFix ? (fixEnabled ? "0.60 + 0.20 − 0.60 × 0.25 = 0.65" : "手机互联笔记 · 自然属门 0.60") : <>S = Π<sub>[0,1]</sub> [ B + P + G ] · P + G ≤ 0.08</>}</strong>
                   </div>
                   <div style={{fontSize: "0.68rem", fontFamily: "JetBrains Mono", color: "#5A635F", marginTop: "0.25rem"}}>
-                    B 由属门校准的正文分与场共振组成。路径、图与传输通过 Ω 闸，共享 0.08 的预算；精确标签接触只解释身份，不另加分。节点、分数与 Ω 均为教学预设。
+                    {isFix ? "白线标出自然值。属门决定可用的证据比例，不是最终分。负边只撤销自然授权，不扣除正边补足的部分。数值为教学预设。" : "B 由属门校准的正文分与场共振组成。路径、图与传输通过 Ω 闸，共享 0.08 的预算；精确标签接触只解释身份，不另加分。节点、分数与 Ω 均为教学预设。"}
                   </div>
                 </div>
               </article>

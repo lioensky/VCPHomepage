@@ -422,6 +422,44 @@ assert.equal(weakIntent.path, fullIntent.path);
 assert.equal(weakIntent.anchor, fullIntent.anchor);
 assert.equal(weakIntent.rankingScore, weakIntent.finalScore);
 const geometry = runners.find(r => r.canvas === elements.get('ch11Canvas'));
+const { gate } = sandbox.window.RiverFixDemo;
+const phone = Object.freeze({ natural: .6, positive: .8, source: true });
+assert.equal(gate(phone, 0, 0).value, .6);
+assert.equal(gate(phone, 1, 0).value, .8);
+assert.equal(gate(phone, 1, 1).value, .65);
+assert.equal(gate(phone, 1, 1, false).value, .8);
+assert.equal(gate({ ...phone, target: true }, 1, 1).value, .8);
+assert.equal(gate({ natural: .72 }, 1, 1).value, .72);
+const fixMode = mode => queryAll('[data-geometry-mode]').find(b => b.dataset.geometryMode === mode).click();
+const frame = () => {
+    const labels = [];
+    const capture = new Proxy(ctx, {
+        get(target, key) {
+            return key === 'fillText' ? (s, x) => { if (x === 873) labels.push(s); } : target[key];
+        },
+    });
+    geometry.draw(capture, 960, 440, geometry.time);
+    return labels;
+};
+const advance = () => { for (let i = 0; i < 40; i++) geometry.tick(.1); };
+fixMode('fix');
+elements.get('v5GeometryReplay').click();
+assert.deepEqual(frame(), ['0.60', '0.86', '0.72']);
+advance();
+assert.deepEqual(frame(), ['0.80', '0.86', '0.72']);
+elements.get('v5GeometryPlay').click();
+advance();
+assert.deepEqual(frame(), ['0.80', '0.86', '0.72']);
+elements.get('v5GeometryPlay').click();
+advance();
+assert.deepEqual(frame(), ['0.65', '0.86', '0.72']);
+elements.get('v5GeometryReplay').click();
+assert.deepEqual(frame(), ['0.60', '0.86', '0.72']);
+sandbox.window.matchMedia = () => ({ matches: true });
+assert.deepEqual(frame(), ['0.65', '0.86', '0.72']);
+fixMode('baseline');
+assert.deepEqual(frame(), ['0.60', '0.86', '0.72']);
+delete sandbox.window.matchMedia;
 for (const button of queryAll('[data-geometry-mode]')) {
     button.click();
     for (const width of [390, 680, 1200]) geometry.draw(ctx, width, 440, 5);
@@ -459,4 +497,4 @@ sandbox.document.hidden = false;
 queued(20000);
 assert.equal(times.at(-1), 0.05);
 clock.stop();
-console.log(`PASS: ${buttons.length} buttons, 13 scenes, V5 radial routing / intent / inheritance, mode readouts, finale table and pause/resume clock.`);
+console.log(`PASS: ${buttons.length} buttons, 13 scenes, V6 RiverFix / V5 radial routing / intent / inheritance, mode readouts, finale table and pause/resume clock.`);
